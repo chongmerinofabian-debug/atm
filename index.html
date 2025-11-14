@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cajero Automático BBVA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div id="welcome-screen" class="screen-container">
+        <div class="header-info">
+            <span>BIENVENIDO A BBVA</span>
+            <span>Línea BBVA (55) 5226 2663</span>
+        </div>
+        
+        <div class="main-content-area promo-background">
+            <div class="promo-box-text">
+                <p>Recibe y envía dinero a tus contactos con BBVA Send</p>
+                </div>
+        </div>
+        
+        <div class="action-buttons-group" style="border-top: 1px solid #ffffff33;">
+            <button class="action-button btn-left inline-opcion" onclick="alert('Funcionalidad Cheque digital no implementada')">Cheque digital</button>
+            
+            <div style="flex-grow: 1; text-align: center; color: #cccccc; font-size: 14px;">
+                Toca la pantalla, inserta tu tarjeta o selecciona una operación
+            </div>
+            
+            <button class="action-button btn-right inline-opcion" onclick="alert('Funcionalidad Retiro sin tarjeta no implementada')">Retiro sin tarjeta</button>
+        </div>
+        
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; cursor: pointer;" onclick="showScreen('login-screen')"></div>
+    </div>
+
+
+    <div id="login-screen" class="screen-container" style="display: none;">
+        <div class="header-info">
+            <span>BBVA</span>
+            <span>Línea BBVA (55) 5226 2663</span>
+        </div>
+        
+        <div class="form-content">
+            <h1 class="titulo-principal">Ingreso al Cajero</h1>
+            <input type="text" id="dni" placeholder="Ingresa tu DNI" value="12345678">
+            <input type="password" id="clave" placeholder="Ingresa tu Clave" value="1234">
+        </div>
+        
+        <div class="action-buttons-group">
+            <button class="action-button btn-left" onclick="showScreen('welcome-screen')">Volver/Menú</button>
+            <button class="action-button btn-confirm" onclick="login()">Ingresar</button>
+        </div>
+    </div>
+    
+    <div id="menu-screen" class="screen-container" style="display: none;">
+        <div class="header-info">
+            <span>BBVA</span>
+            <span>Menú principal</span>
+        </div>
+        
+        <div class="form-content" style="justify-content: flex-start; align-items: center;">
+            <h1 class="titulo-principal" style="margin-top: 10px;">Selecciona una operación</h1>
+            <p class="subtitulo" style="margin-bottom: 50px;">Puedes realizar depósitos, retiros y transferencias</p>
+        </div>
+        
+        <div class="action-buttons-group" style="border-top: none;"> 
+            <div style="display: flex; flex-direction: column;">
+                <button class="action-button btn-left" onclick="showScreen('deposito-screen')">Depositar efectivo</button>
+                <button class="action-button btn-left" onclick="showScreen('transferencia-screen')">Transferir</button>
+                <button class="action-button btn-left" style="width: 200px; height: 60px; margin-top: 15px;" onclick="logout()">Cerrar sesión</button>
+            </div>
+            
+            <div style="display: flex; flex-direction: column;">
+                <button class="action-button btn-right" onclick="showScreen('retiro-screen')">Retirar efectivo</button>
+                <button class="action-button btn-right" onclick="showScreen('saldo-screen'); cargarSaldo()">Consultar Saldo</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="retiro-screen" class="screen-container" style="display: none;">
+        <div class="header-info"><span>BBVA</span></div>
+        <div class="form-content">
+            <h1 class="titulo-principal">Retiro de efectivo</h1>
+            <input type="number" id="monto-retirar" placeholder="Monto a retirar">
+        </div>
+        <div class="action-buttons-group">
+            <button class="action-button btn-left" onclick="showScreen('menu-screen')">Volver al Menú</button>
+            <button class="action-button btn-confirm" onclick="retirar()">Confirmar</button>
+        </div>
+    </div>
+
+    <div id="deposito-screen" class="screen-container" style="display: none;">
+        <div class="header-info"><span>BBVA</span></div>
+        <div class="form-content">
+            <h1 class="titulo-principal">Depósito de efectivo</h1>
+            <p class="subtitulo">Ingresa el monto a depositar</p>
+            <input type="number" id="monto-depositar" placeholder="Monto a depositar">
+        </div>
+        <div class="action-buttons-group">
+            <button class="action-button btn-left" onclick="showScreen('menu-screen')">Volver al Menú</button>
+            <button class="action-button btn-confirm" onclick="depositar()">Confirmar</button>
+        </div>
+    </div>
+
+    <div id="transferencia-screen" class="screen-container" style="display: none;">
+        <div class="header-info"><span>BBVA</span></div>
+        <div class="form-content">
+            <h1 class="titulo-principal">Transferencia</h1>
+            <input type="text" id="cuenta-destino" placeholder="Cuenta destino">
+            <input type="number" id="monto-transferir" placeholder="Monto a transferir">
+        </div>
+        <div class="action-buttons-group">
+            <button class="action-button btn-left" onclick="showScreen('menu-screen')">Volver al Menú</button>
+            <button class="action-button btn-confirm" onclick="transferir()">Enviar</button>
+        </div>
+    </div>
+
+    <div id="saldo-screen" class="screen-container" style="display: none;">
+        <div class="header-info"><span>BBVA</span></div>
+        <div class="form-content">
+            <h1 class="titulo-principal">Tu saldo actual es:</h1>
+            <p id="saldo-text" class="saldo-box">Cargando...</p>
+        </div>
+        <div class="action-buttons-group">
+            <button class="action-button btn-left" onclick="showScreen('menu-screen')">Volver al Menú</button>
+            <button class="action-button btn-right" style="visibility: hidden;"></button> 
+        </div>
+    </div>
+    
+    <script src="script.js" defer></script>
+</body>
+</html>

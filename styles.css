@@ -1,0 +1,187 @@
+/* --- Reset básico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+}
+
+/* ------------------------------------------- */
+/* --- GENERAL: Pantalla del Cajero --- */
+/* ------------------------------------------- */
+
+body {
+    background-color: #333333; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.screen-container {
+    /* El color azul marino profundo del BBVA */
+    background-color: #002D5C; 
+    padding: 30px 40px;
+    width: 90%;
+    max-width: 900px; 
+    min-height: 550px;
+    box-shadow: 0 0 40px rgba(0, 0, 0, 0.5);
+    color: #ffffff;
+    
+    display: flex; 
+    flex-direction: column;
+    justify-content: space-between; 
+    position: relative; 
+}
+
+/* ------------------------------------------- */
+/* --- ENCABEZADO Y TEXTOS --- */
+/* ------------------------------------------- */
+
+.header-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #cccccc;
+    margin-bottom: 20px;
+}
+
+.titulo-principal {
+    font-size: 32px;
+    font-weight: 400;
+    color: #ffffff;
+    margin: 40px 0 10px 0;
+}
+
+.subtitulo {
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 50px;
+    color: #cccccc;
+}
+
+/* ------------------------------------------- */
+/* --- BOTONES DE ACCIÓN EN ESQUINA --- */
+/* ------------------------------------------- */
+
+.action-buttons-group {
+    display: flex;
+    width: 100%;
+    justify-content: space-between; 
+    padding-top: 20px;
+    border-top: 1px solid #004481; 
+}
+
+.action-button {
+    width: 200px;
+    height: 60px;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: opacity 0.2s;
+    text-align: center;
+    margin: 5px; 
+}
+
+.action-button:hover {
+    opacity: 0.8;
+}
+
+.btn-left {
+    background-color: #004481; 
+    color: #ffffff;
+}
+
+.btn-right {
+    background-color: #005F9A; 
+    color: #ffffff;
+}
+
+.btn-confirm {
+    background-color: #FF9D00; 
+    color: #002D5C; 
+}
+
+.inline-opcion {
+    width: 250px !important; 
+    height: 60px !important;
+}
+
+/* ------------------------------------------- */
+/* --- ÁREA DE CONTENIDO (IMAGEN GRANDE Y RECUADRO) --- */
+/* ------------------------------------------- */
+
+.form-content {
+    /* Área central de formularios, centrada */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1; 
+}
+
+.main-content-area {
+    /* Área que ocupa la IMAGEN GRANDE DE FONDO */
+    flex-grow: 1;
+    width: 100%;
+    display: flex;
+    justify-content: flex-start; /* Alinea el cuadro de texto a la izquierda */
+    align-items: flex-start;   /* Alinea el cuadro de texto arriba */
+    padding: 30px; 
+    
+    /* Carga la imagen de Pucca y Garu (Debe estar en tu carpeta) */
+    background-image: url('pucca-garu.png'); 
+    background-size: cover;       
+    background-position: center;  
+    background-repeat: no-repeat; 
+}
+
+.promo-box-text {
+    /* El RECUADRO BLANCO DE TEXTO que flota sobre la imagen */
+    width: 320px; 
+    height: auto; 
+    padding: 20px;
+    background-color: #ffffff; 
+    border-radius: 4px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    text-align: left; 
+    color: #1c1c1c; 
+    font-size: 16px; 
+    font-weight: 500;
+}
+
+.promo-box-text p {
+    margin-bottom: 10px; 
+    font-size: 1.1em; /* Un poco más grande para el título */
+    font-weight: bold;
+}
+
+/* Estilo para los inputs de formularios */
+input[type="text"], 
+input[type="password"],
+input[type="number"] {
+    width: 60%;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: none;
+    border-radius: 4px;
+    font-size: 18px;
+    background-color: #f0f8ff; 
+    color: #1c1c1c;
+    text-align: center;
+}
+
+/* Estilo para la consulta de saldo */
+.saldo-box {
+    font-size: 48px;
+    font-weight: bold;
+    color: #FF9D00; 
+    margin: 30px 0;
+    padding: 20px;
+    border: 3px solid #FF9D00;
+    border-radius: 4px;
+    display: inline-block;
+}
